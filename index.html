@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070508" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Happy Birthday Ayesha Abdullah ✨</title>
+
+  <!-- Luxury Typography: Cormorant Garamond, Great Vibes, Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background & Particle Canvases -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="radial-glow glow-top"></div>
+    <div class="radial-glow glow-bottom"></div>
+    <div class="radial-glow glow-center"></div>
+  </div>
+  <canvas id="stars-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="petals-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="celebration-canvas" class="fg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Reveal Transition Overlay -->
+  <div id="reveal-overlay" class="reveal-overlay" aria-hidden="true">
+    <div class="reveal-burst"></div>
+    <div class="reveal-ring"></div>
+    <p class="reveal-monogram">A &amp; A</p>
+  </div>
+
+  <!-- Top Floating Controls -->
+  <header class="top-bar">
+    <div class="brand-badge" aria-label="11 December Midnight Surprise">
+      <span class="sparkle-dot" aria-hidden="true"></span>
+      <span>11 December &bull; 2:00 AM PKT</span>
+    </div>
+
+    <div class="top-actions">
+      <button
+        id="music-toggle"
+        class="glass-pill music-btn"
+        type="button"
+        aria-label="Toggle romantic background music"
+        aria-pressed="false"
+      >
+        <span class="sound-waves" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="music-label">Music Off</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Multi-Page Experience -->
+  <main id="app" class="app-stage">
+    <!-- ==================== PAGE 1: WELCOME SURPRISE ==================== -->
+    <section
+      id="page-1"
+      class="page page-welcome is-active"
+      data-page="1"
+      aria-labelledby="welcome-heading"
+    >
+      <div class="page-inner welcome-card glass-panel">
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="line"></span>
+          <svg class="heart-crest" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span class="line"></span>
+        </div>
+
+        <p class="eyebrow">A Midnight Surprise</p>
+
+        <h1 id="welcome-heading" class="hero-title">
+          Hey Ayesha Abdullah <span class="pulse-heart" aria-hidden="true">❤️</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Someone has been waiting for this special moment...
+        </p>
+
+        <!-- Live Countdown to 2:00 AM on 11 December (Asia/Karachi) -->
+        <div id="countdown-wrapper" class="countdown-wrapper" aria-live="polite">
+          <p class="countdown-label" id="countdown-status">
+            Counting down to 2:00 AM &bull; 11 December (Pakistan Time)
+          </p>
+          <div class="countdown-grid" id="countdown-grid">
+            <div class="time-box">
+              <span class="time-value" id="cd-days">00</span>
+              <span class="time-unit">Days</span>
+            </div>
+            <div class="time-sep" aria-hidden="true">:</div>
+            <div class="time-box">
+              <span class="time-value" id="cd-hours">00</span>
+              <span class="time-unit">Hours</span>
+            </div>
+            <div class="time-sep" aria-hidden="true">:</div>
+            <div class="time-box">
+              <span class="time-value" id="cd-minutes">00</span>
+              <span class="time-unit">Mins</span>
+            </div>
+            <div class="time-sep" aria-hidden="true">:</div>
+            <div class="time-box">
+              <span class="time-value" id="cd-seconds">00</span>
+              <span class="time-unit">Secs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-wrap">
+          <button id="open-surprise-btn" class="btn-luxury-glow" type="button">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span class="btn-text">OPEN YOUR SURPRISE 🎁</span>
+          </button>
+        </div>
+
+        <p class="tap-hint">Tap to begin with music &amp; magic</p>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: BIRTHDAY CELEBRATION ==================== -->
+    <section
+      id="page-2"
+      class="page page-celebration"
+      data-page="2"
+      aria-labelledby="celebration-heading"
+    >
+      <!-- Floating Balloons Layer -->
+      <div class="balloons-layer" aria-hidden="true">
+        <div class="balloon b1"><span></span></div>
+        <div class="balloon b2"><span></span></div>
+        <div class="balloon b3"><span></span></div>
+        <div class="balloon b4"><span></span></div>
+        <div class="balloon b5"><span></span></div>
+        <div class="balloon b6"><span></span></div>
+      </div>
+
+      <div class="page-inner celebration-layout">
+        <div class="celebration-badge">11 December &bull; Midnight Celebration</div>
+
+        <h2 id="celebration-heading" class="celebration-title">
+          HAPPY BIRTHDAY AYESHA ABDULLAH ❤️
+        </h2>
+
+        <p class="celebration-subtitle">
+          Today is not just your birthday, it's a celebration of the most special person in my life.
+        </p>
+
+        <!-- Large Animated Birthday Cake with Interactive Candles -->
+        <div class="cake-stage">
+          <div class="cake-glow" aria-hidden="true"></div>
+
+          <div
+            class="birthday-cake"
+            id="birthday-cake"
+            role="button"
+            tabindex="0"
+            aria-label="Birthday cake with lit candles. Tap to blow out the candles and make a wish."
+          >
+            <!-- Candles -->
+            <div class="candles-row">
+              <div class="candle" data-candle="1">
+                <div class="flame"><div class="flame-inner"></div></div>
+                <div class="smoke"></div>
+                <div class="wick"></div>
+              </div>
+              <div class="candle candle-tall" data-candle="2">
+                <div class="flame"><div class="flame-inner"></div></div>
+                <div class="smoke"></div>
+                <div class="wick"></div>
+              </div>
+              <div class="candle" data-candle="3">
+                <div class="flame"><div class="flame-inner"></div></div>
+                <div class="smoke"></div>
+                <div class="wick"></div>
+              </div>
+              <div class="candle candle-tall" data-candle="4">
+                <div class="flame"><div class="flame-inner"></div></div>
+                <div class="smoke"></div>
+                <div class="wick"></div>
+              </div>
+              <div class="candle" data-candle="5">
+                <div class="flame"><div class="flame-inner"></div></div>
+                <div class="smoke"></div>
+                <div class="wick"></div>
+              </div>
+            </div>
+
+            <!-- Top Tier -->
+            <div class="cake-tier tier-top">
+              <div class="icing-drip"></div>
+              <div class="tier-pearls"></div>
+            </div>
+
+            <!-- Middle Tier -->
+            <div class="cake-tier tier-mid">
+              <div class="icing-drip"></div>
+              <div class="cake-monogram">Ayesha</div>
+              <div class="tier-pearls"></div>
+            </div>
+
+            <!-- Bottom Tier -->
+            <div class="cake-tier tier-bottom">
+              <div class="icing-drip"></div>
+              <div class="tier-ribbon"></div>
+              <div class="tier-pearls"></div>
+            </div>
+
+            <!-- Cake Plate -->
+            <div class="cake-plate"></div>
+          </div>
+
+          <button id="blow-candles-btn" class="glass-pill wish-btn" type="button">
+            ✨ Tap Cake or Here to Make a Wish
+          </button>
+          <p id="wish-banner" class="wish-banner" aria-live="polite"></p>
+        </div>
+
+        <div class="page-actions">
+          <button class="btn-luxury-outline nav-next" data-goto="3" type="button">
+            <span>Our Memories</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: OUR MEMORIES ==================== -->
+    <section
+      id="page-3"
+      class="page page-memories"
+      data-page="3"
+      aria-labelledby="memories-heading"
+    >
+      <div class="page-inner memories-layout">
+        <div class="section-header">
+          <p class="eyebrow">Captured Moments</p>
+          <h2 id="memories-heading" class="section-title">Our Memories</h2>
+          <p class="section-subtitle">
+            Every moment with you is a treasure I hold close to my heart.
+          </p>
+        </div>
+
+        <!-- Gallery Upload Controls -->
+        <div class="gallery-toolbar">
+          <label for="bulk-upload-input" class="btn-luxury-glow btn-compact">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Upload Our Photos</span>
+          </label>
+          <input
+            id="bulk-upload-input"
+            type="file"
+            accept="image/*"
+            multiple
+            class="sr-only"
+          />
+
+          <button id="reset-gallery-btn" class="glass-pill btn-subtle" type="button">
+            Reset Placeholders
+          </button>
+        </div>
+
+        <!-- Hidden single-card replacement input -->
+        <input id="single-replace-input" type="file" accept="image/*" class="sr-only" />
+
+        <!-- Photo Grid -->
+        <div id="memories-grid" class="memories-grid" role="list"></div>
+
+        <div class="page-actions">
+          <button class="glass-pill nav-prev" data-goto="2" type="button">
+            &larr; Celebration
+          </button>
+          <button class="btn-luxury-outline nav-next" data-goto="4" type="button">
+            <span>Read Your Love Letter</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: A SPECIAL LOVE LETTER ==================== -->
+    <section
+      id="page-4"
+      class="page page-letter"
+      data-page="4"
+      aria-labelledby="letter-heading"
+    >
+      <div class="page-inner letter-layout">
+        <div class="section-header">
+          <p class="eyebrow">From My Heart To Yours</p>
+          <h2 id="letter-heading" class="section-title">A Special Love Letter</h2>
+        </div>
+
+        <div class="envelope-stage">
+          <div
+            id="love-envelope"
+            class="envelope-wrapper"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+            aria-label="Animated love letter envelope. Tap to open and read."
+          >
+            <div class="envelope-shadow"></div>
+            <div class="envelope-body">
+              <div class="envelope-back"></div>
+
+              <!-- The Letter Card inside -->
+              <article class="letter-paper" id="letter-paper">
+                <div class="letter-border">
+                  <div class="letter-header-flourish" aria-hidden="true">❦</div>
+                  <p class="letter-salutation">Dear Ayesha Abdullah,</p>
+
+                  <p class="letter-paragraph">
+                    Even though distance separates us tonight, my heart is always close to you. I wish I could be there to celebrate this beautiful day with you.
+                  </p>
+
+                  <p class="letter-paragraph">
+                    You are a precious part of my life, and I hope your birthday brings you endless happiness, beautiful memories and countless reasons to smile.
+                  </p>
+
+                  <p class="letter-paragraph letter-highlight">
+                    Happy Birthday, my special person. ❤️
+                  </p>
+
+                  <p class="letter-signoff">Forever with love.</p>
+                </div>
+              </article>
+
+              <div class="envelope-front-left"></div>
+              <div class="envelope-front-right"></div>
+              <div class="envelope-front-bottom"></div>
+              <div class="envelope-flap"></div>
+
+              <!-- Wax Seal -->
+              <div class="wax-seal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <p id="envelope-hint" class="envelope-hint">
+            Tap the wax-sealed envelope to open your letter
+          </p>
+        </div>
+
+        <div class="page-actions">
+          <button class="glass-pill nav-prev" data-goto="3" type="button">
+            &larr; Memories
+          </button>
+          <button class="btn-luxury-outline nav-next" data-goto="5" type="button">
+            <span>Final Surprise</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: FINAL SURPRISE ==================== -->
+    <section
+      id="page-5"
+      class="page page-final"
+      data-page="5"
+      aria-labelledby="final-heading"
+    >
+      <div class="page-inner final-card glass-panel">
+        <!-- Glowing Beating Heart Animation -->
+        <div class="glowing-heart-stage" aria-hidden="true">
+          <div class="heart-aura aura-1"></div>
+          <div class="heart-aura aura-2"></div>
+          <div class="love-wave wave-1"></div>
+          <div class="love-wave wave-2"></div>
+          <div class="orbit-ring">
+            <span class="orbit-star s1"></span>
+            <span class="orbit-star s2"></span>
+            <span class="orbit-star s3"></span>
+            <span class="orbit-star s4"></span>
+          </div>
+          <svg class="hero-glow-heart" viewBox="0 0 64 64">
+            <defs>
+              <linearGradient id="roseHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f9a8d4" />
+                <stop offset="45%" stop-color="#ec4899" />
+                <stop offset="100%" stop-color="#9d174d" />
+              </linearGradient>
+              <linearGradient id="roseGoldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fce7f3" />
+                <stop offset="50%" stop-color="#e8b4b8" />
+                <stop offset="100%" stop-color="#d4a373" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M32 56.5C32 56.5 7 40.4 7 22.5C7 14.4 13.4 8 21.5 8C26.2 8 30.4 10.3 32 13.9C33.6 10.3 37.8 8 42.5 8C50.6 8 57 14.4 57 22.5C57 40.4 32 56.5 32 56.5Z"
+              fill="url(#roseHeartGrad)"
+              stroke="url(#roseGoldRim)"
+              stroke-width="1.8"
+            />
+          </svg>
+        </div>
+
+        <blockquote class="final-quote">
+          “Distance is just a test of how far love can travel. ❤️”
+        </blockquote>
+
+        <h2 id="final-heading" class="final-title">
+          Happy Birthday Once Again, Ayesha Abdullah!
+        </h2>
+
+        <div class="cta-wrap">
+          <button id="one-more-surprise-btn" class="btn-luxury-glow" type="button">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span class="btn-text">ONE MORE SURPRISE ❤️</span>
+          </button>
+        </div>
+
+        <div class="page-actions final-nav">
+          <button class="glass-pill nav-prev" data-goto="4" type="button">
+            &larr; Love Letter
+          </button>
+          <button id="replay-journey-btn" class="glass-pill" type="button">
+            Replay From Start
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Chapter Navigation Bar -->
+  <nav class="chapter-nav" aria-label="Birthday surprise chapters">
+    <button class="chapter-dot is-active" data-goto="1" type="button" aria-label="Page 1: Welcome Surprise">
+      <span class="dot-pip"></span>
+      <span class="dot-label">Welcome</span>
+    </button>
+    <button class="chapter-dot" data-goto="2" type="button" aria-label="Page 2: Birthday Celebration">
+      <span class="dot-pip"></span>
+      <span class="dot-label">Celebrate</span>
+    </button>
+    <button class="chapter-dot" data-goto="3" type="button" aria-label="Page 3: Our Memories">
+      <span class="dot-pip"></span>
+      <span class="dot-label">Memories</span>
+    </button>
+    <button class="chapter-dot" data-goto="4" type="button" aria-label="Page 4: A Special Love Letter">
+      <span class="dot-pip"></span>
+      <span class="dot-label">Letter</span>
+    </button>
+    <button class="chapter-dot" data-goto="5" type="button" aria-label="Page 5: Final Surprise">
+      <span class="dot-pip"></span>
+      <span class="dot-label">Forever</span>
+    </button>
+  </nav>
+
+  <!-- Lightbox Modal for Gallery Photos -->
+  <div id="lightbox-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Memory photo viewer">
+    <div class="lightbox-card glass-panel">
+      <button id="lightbox-close" class="modal-close" type="button" aria-label="Close photo viewer">&times;</button>
+      <div class="lightbox-stage">
+        <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
+        <div id="lightbox-media" class="lightbox-media"></div>
+        <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">&rsaquo;</button>
+      </div>
+      <div class="lightbox-footer">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <button id="lightbox-replace-btn" class="glass-pill" type="button">Replace Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grand Finale Keepsake Modal ("ONE MORE SURPRISE ❤️") -->
+  <div id="finale-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="finale-modal-title">
+    <div class="finale-modal-card glass-panel">
+      <button id="finale-close" class="modal-close" type="button" aria-label="Close surprise">&times;</button>
+      <div class="finale-crown" aria-hidden="true">✨ ❤️ ✨</div>
+      <p class="eyebrow">My Midnight Promise</p>
+      <h3 id="finale-modal-title" class="finale-modal-heading">
+        To My Dearest Ayesha Abdullah
+      </h3>
+      <p class="finale-modal-text">
+        No matter the miles between us tonight, every star in the sky carries my duaa for your happiness, your health, and your brightest smiles. Every 11th of December will always belong to celebrating you.
+      </p>
+      <ul class="love-promises">
+        <li><span>✦</span> Always your biggest supporter</li>
+        <li><span>✦</span> Always grateful for your love &amp; warmth</li>
+        <li><span>✦</span> Counting every day until we celebrate side by side</li>
+      </ul>
+      <button id="finale-fireworks-btn" class="btn-luxury-glow btn-compact" type="button">
+        <span class="btn-shimmer" aria-hidden="true"></span>
+        <span class="btn-text">Launch More Fireworks 🎆</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts (ordered for universal file:// and http:// compatibility) -->
+  <script src="js/audio.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
